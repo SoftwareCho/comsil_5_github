@@ -1,0 +1,11 @@
+#!/bin/bash
+
+if [ $# -lt 1 ]; then
+    echo "Usage: $0 name [address or phone ...]"
+    exit 1
+
+fi
+    searched_term=$(echo $* | sed 's/ /|/g')
+
+egrep "$searched_term" mydata.txt | awk -f display.awk
+
